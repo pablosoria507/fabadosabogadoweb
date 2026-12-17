@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; color-scheme: light; }
+  body { @apply bg-ivory font-sans text-ink antialiased; }
+  :focus-visible { outline: 2px solid #C6A568; outline-offset: 3px; }
+}
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-6 lg:px-10; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-sm px-7 py-3.5 text-sm font-semibold tracking-wide transition duration-300; }
+  .btn-gold { @apply btn bg-gold text-navy hover:-translate-y-0.5 hover:bg-gold-light hover:shadow-lg hover:shadow-gold/25; }
+  .btn-navy { @apply btn bg-navy text-white hover:-translate-y-0.5 hover:bg-navy-soft hover:shadow-lg hover:shadow-navy/25; }
+  .btn-ghost { @apply btn border border-white/40 text-white hover:border-gold hover:text-gold; }
+  .h2 { @apply font-serif text-3xl font-medium leading-tight text-navy sm:text-4xl lg:text-[2.75rem]; }
+}
+
+/* Entrada del hero (único movimiento "de carga") y dibujo de la arquitectura */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 2.6s cubic-bezier(.5,0,.2,1) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+}
